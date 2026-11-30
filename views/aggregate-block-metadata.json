@@ -3700,49 +3700,88 @@
         "description": "Store BitBucket credentials to interact with private BitBucket repositories. This block is part of the prefect-bitbucket collection. Install prefect-bitbucket with `pip install prefect-bitbucket` to use this block.",
         "code_example": "Load stored BitBucket credentials:\n```python\nfrom prefect_bitbucket import BitBucketCredentials\nbitbucket_credentials_block = BitBucketCredentials.load(\"BLOCK_NAME\")\n```",
         "block_schema": {
-          "checksum": "sha256:ef96bdc56cde651f152e3f8938018d53d725b25b5ae98777872c0962250ba0fc",
+          "checksum": "sha256:e861b52450aad2705a3ee6af76e75c3c81bb1fe4ee8d186c6f7ce7f2aab7774c",
           "fields": {
-            "title": "BitBucketCredentials",
+            "block_schema_references": {},
+            "block_type_slug": "bitbucket-credentials",
             "description": "Store BitBucket credentials to interact with private BitBucket repositories.",
-            "type": "object",
             "properties": {
               "token": {
-                "title": "Token",
+                "anyOf": [
+                  {
+                    "format": "password",
+                    "type": "string",
+                    "writeOnly": true
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
                 "description": "A BitBucket Personal Access Token - required for private repositories.",
-                "name": "Personal Access Token",
-                "example": "x-token-auth:my-token",
-                "type": "string",
-                "writeOnly": true,
-                "format": "password"
+                "examples": [
+                  "x-token-auth:my-token"
+                ],
+                "title": "Personal Access Token",
+                "position": 0
               },
               "username": {
-                "title": "Username",
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
                 "description": "Identification name unique across entire BitBucket site.",
-                "type": "string"
+                "title": "Username",
+                "position": 1
               },
               "password": {
-                "title": "Password",
+                "anyOf": [
+                  {
+                    "format": "password",
+                    "type": "string",
+                    "writeOnly": true
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
                 "description": "The password to authenticate to BitBucket.",
-                "type": "string",
-                "writeOnly": true,
-                "format": "password"
+                "title": "Password",
+                "position": 2
               },
               "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The base URL of a BitBucket instance. Leave blank for BitBucket Cloud.",
+                "examples": [
+                  "https://api.bitbucket.org/"
+                ],
                 "title": "URL",
-                "description": "The base URL of your BitBucket instance.",
-                "default": "https://api.bitbucket.org/",
-                "type": "string"
+                "position": 3
               }
             },
-            "block_type_slug": "bitbucket-credentials",
             "secret_fields": [
               "token",
               "password"
             ],
-            "block_schema_references": {}
+            "title": "BitBucketCredentials",
+            "type": "object"
           },
           "capabilities": [],
-          "version": "0.2.2"
+          "version": "0.3.7"
         }
       },
       "bitbucket-repository": {
@@ -3753,93 +3792,146 @@
         "description": "Interact with files stored in BitBucket repositories. This block is part of the prefect-bitbucket collection. Install prefect-bitbucket with `pip install prefect-bitbucket` to use this block.",
         "code_example": "```python\nfrom prefect_bitbucket.repository import BitBucketRepository\n\nbitbucket_repository_block = BitBucketRepository.load(\"BLOCK_NAME\")\n```",
         "block_schema": {
-          "checksum": "sha256:b159a8f21358b694f13fb67b73f20bf3f8b74138940fc0f16ab08107e78d5237",
+          "checksum": "sha256:9eaa875b406fa93660d3e16be997369f5316f19eab86acffce604ff86e2c7218",
           "fields": {
-            "title": "BitBucketRepository",
+            "block_schema_references": {
+              "bitbucket_credentials": {
+                "block_schema_checksum": "sha256:e861b52450aad2705a3ee6af76e75c3c81bb1fe4ee8d186c6f7ce7f2aab7774c",
+                "block_type_slug": "bitbucket-credentials"
+              }
+            },
+            "block_type_slug": "bitbucket-repository",
             "description": "Interact with files stored in BitBucket repositories.",
-            "type": "object",
             "properties": {
               "repository": {
-                "title": "Repository",
                 "description": "The URL of a BitBucket repository to read from in HTTPS format",
-                "type": "string"
+                "title": "Repository",
+                "type": "string",
+                "position": 0
               },
               "reference": {
-                "title": "Reference",
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
                 "description": "An optional reference to pin to; can be a branch or tag.",
-                "type": "string"
+                "title": "Reference",
+                "position": 1
               },
               "bitbucket_credentials": {
-                "title": "Bitbucket Credentials",
-                "description": "An optional BitBucketCredentials block for authenticating with private BitBucket repos.",
-                "allOf": [
+                "anyOf": [
                   {
                     "$ref": "#/definitions/BitBucketCredentials"
+                  },
+                  {
+                    "type": "null"
                   }
-                ]
+                ],
+                "default": null,
+                "description": "An optional BitBucketCredentials block for authenticating with private BitBucket repos.",
+                "position": 2
               }
             },
             "required": [
               "repository"
             ],
-            "block_type_slug": "bitbucket-repository",
             "secret_fields": [
               "bitbucket_credentials.token",
               "bitbucket_credentials.password"
             ],
-            "block_schema_references": {
-              "bitbucket_credentials": {
-                "block_type_slug": "bitbucket-credentials",
-                "block_schema_checksum": "sha256:ef96bdc56cde651f152e3f8938018d53d725b25b5ae98777872c0962250ba0fc"
-              }
-            },
+            "title": "BitBucketRepository",
+            "type": "object",
             "definitions": {
               "BitBucketCredentials": {
-                "title": "BitBucketCredentials",
+                "block_schema_references": {},
+                "block_type_slug": "bitbucket-credentials",
                 "description": "Store BitBucket credentials to interact with private BitBucket repositories.",
-                "type": "object",
                 "properties": {
                   "token": {
-                    "title": "Token",
+                    "anyOf": [
+                      {
+                        "format": "password",
+                        "type": "string",
+                        "writeOnly": true
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
                     "description": "A BitBucket Personal Access Token - required for private repositories.",
-                    "name": "Personal Access Token",
-                    "example": "x-token-auth:my-token",
-                    "type": "string",
-                    "writeOnly": true,
-                    "format": "password"
+                    "examples": [
+                      "x-token-auth:my-token"
+                    ],
+                    "title": "Personal Access Token",
+                    "position": 0
                   },
                   "username": {
-                    "title": "Username",
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
                     "description": "Identification name unique across entire BitBucket site.",
-                    "type": "string"
+                    "title": "Username",
+                    "position": 1
                   },
                   "password": {
-                    "title": "Password",
+                    "anyOf": [
+                      {
+                        "format": "password",
+                        "type": "string",
+                        "writeOnly": true
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
                     "description": "The password to authenticate to BitBucket.",
-                    "type": "string",
-                    "writeOnly": true,
-                    "format": "password"
+                    "title": "Password",
+                    "position": 2
                   },
                   "url": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The base URL of a BitBucket instance. Leave blank for BitBucket Cloud.",
+                    "examples": [
+                      "https://api.bitbucket.org/"
+                    ],
                     "title": "URL",
-                    "description": "The base URL of your BitBucket instance.",
-                    "default": "https://api.bitbucket.org/",
-                    "type": "string"
+                    "position": 3
                   }
                 },
-                "block_type_slug": "bitbucket-credentials",
                 "secret_fields": [
                   "token",
                   "password"
                 ],
-                "block_schema_references": {}
+                "title": "BitBucketCredentials",
+                "type": "object"
               }
             }
           },
           "capabilities": [
             "get-directory"
           ],
-          "version": "0.2.2"
+          "version": "0.3.7"
         }
       }
     }
@@ -4010,7 +4102,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.8.0"
+          "version": "0.8.1"
         }
       },
       "dbt-cloud-job": {
@@ -4245,7 +4337,7 @@
             }
           },
           "capabilities": [],
-          "version": "0.8.0"
+          "version": "0.8.1"
         }
       }
     }
@@ -5368,6 +5460,131 @@
   },
   "prefect-ray": {
     "block_types": {}
+  },
+  "prefect-redis": {
+    "block_types": {
+      "redis-database": {
+        "name": "Redis Database",
+        "slug": "redis-database",
+        "logo_url": "https://raw.githubusercontent.com/PrefectHQ/prefect/420d0d6a78bb6df1fc18bcf188fdad43c1d22ea9/assets/block-logos/redis.png",
+        "documentation_url": null,
+        "description": "Block used to manage authentication with a Redis database This block is part of the prefect-redis collection. Install prefect-redis with `pip install prefect-redis` to use this block.",
+        "code_example": "Create a new block from hostname, username and password:\n    ```python\n    from prefect_redis import RedisDatabase\n\n    block = RedisDatabase(\n        host=\"myredishost.com\", username=\"redis\", password=\"SuperSecret\")\n    block.save(\"BLOCK_NAME\")\n    ```\n\nCreate a new block from a connection string\n    ```python\n    from prefect_redis import RedisBlock\n    block = RedisBlock.from_url(\"\"redis://redis:SuperSecret@myredishost.com:6379\")\n    block.save(\"BLOCK_NAME\")\n    ```\n\nGet Redis client in order to interact directly with Redis\n    ```python\n    from prefect_redis import RedisBlock\n    block = RedisBlock.load(\"BLOCK_NAME\")\n    redis_client = block.get_client()\n    ```",
+        "block_schema": {
+          "checksum": "sha256:510d4c0c1785313e85afc04caa2259402cd639742649eb0a830f7bfc53d45df8",
+          "fields": {
+            "block_schema_references": {},
+            "block_type_slug": "redis-database",
+            "description": "Block used to manage authentication with a Redis database",
+            "properties": {
+              "host": {
+                "default": "localhost",
+                "description": "Redis hostname",
+                "title": "Host",
+                "type": "string",
+                "position": 0
+              },
+              "port": {
+                "default": 6379,
+                "description": "Redis port",
+                "title": "Port",
+                "type": "integer",
+                "position": 1
+              },
+              "db": {
+                "default": 0,
+                "description": "Redis DB index",
+                "title": "Db",
+                "type": "integer",
+                "position": 2
+              },
+              "username": {
+                "anyOf": [
+                  {
+                    "format": "password",
+                    "type": "string",
+                    "writeOnly": true
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Redis username",
+                "title": "Username",
+                "position": 3
+              },
+              "password": {
+                "anyOf": [
+                  {
+                    "format": "password",
+                    "type": "string",
+                    "writeOnly": true
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Redis password",
+                "title": "Password",
+                "position": 4
+              },
+              "ssl": {
+                "default": false,
+                "description": "Whether to use SSL",
+                "title": "Ssl",
+                "type": "boolean",
+                "position": 5
+              },
+              "key_ttl": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional per-key time-to-live in seconds, applied to every written key (Redis `SET ... EX`). Must be positive; when `None` (the default) keys never expire. Useful when using the block as `result_storage`/cache on a Redis with a `maxmemory` + `volatile-lru` eviction policy.",
+                "title": "Key Ttl",
+                "position": 6
+              },
+              "connection_url": {
+                "anyOf": [
+                  {
+                    "format": "password",
+                    "type": "string",
+                    "writeOnly": true
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Full Redis connection URL, authoritative over the scalar connection fields when set. Supports the redis://, rediss://, redis+sentinel:// and rediss+sentinel:// schemes; the Sentinel schemes resolve the current master through the listed Sentinel daemons and follow failover automatically, e.g. redis+sentinel://sentinel-a:26379,sentinel-b:26379/mymaster.",
+                "title": "Connection Url",
+                "position": 7
+              }
+            },
+            "secret_fields": [
+              "username",
+              "password",
+              "connection_url"
+            ],
+            "title": "RedisDatabase",
+            "type": "object"
+          },
+          "capabilities": [
+            "read-path",
+            "write-path"
+          ],
+          "version": "0.3.2"
+        }
+      }
+    }
   },
   "prefect-shell": {
     "block_types": {
