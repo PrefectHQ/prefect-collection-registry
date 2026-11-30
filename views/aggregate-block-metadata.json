@@ -4102,7 +4102,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.8.0"
+          "version": "0.8.1"
         }
       },
       "dbt-cloud-job": {
@@ -4337,7 +4337,7 @@
             }
           },
           "capabilities": [],
-          "version": "0.8.0"
+          "version": "0.8.1"
         }
       }
     }
