@@ -108,7 +108,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.5"
+          "version": "3.9.6"
         }
       },
       "local-file-system": {
@@ -150,7 +150,7 @@
             "read-path",
             "write-path"
           ],
-          "version": "3.9.5"
+          "version": "3.9.6"
         }
       },
       "mattermost-webhook": {
@@ -277,7 +277,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.5"
+          "version": "3.9.6"
         }
       },
       "ms-teams-webhook": {
@@ -352,7 +352,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.5"
+          "version": "3.9.6"
         }
       },
       "opsgenie-webhook": {
@@ -571,7 +571,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.5"
+          "version": "3.9.6"
         }
       },
       "pager-duty-webhook": {
@@ -735,7 +735,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.5"
+          "version": "3.9.6"
         }
       },
       "remote-file-system": {
@@ -788,7 +788,7 @@
             "read-path",
             "write-path"
           ],
-          "version": "3.9.5"
+          "version": "3.9.6"
         }
       },
       "secret": {
@@ -849,7 +849,7 @@
             }
           },
           "capabilities": [],
-          "version": "3.9.5"
+          "version": "3.9.6"
         }
       },
       "sendgrid-email": {
@@ -923,7 +923,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.5"
+          "version": "3.9.6"
         }
       },
       "slack-webhook": {
@@ -984,7 +984,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.5"
+          "version": "3.9.6"
         }
       },
       "smb": {
@@ -1080,7 +1080,7 @@
             "read-path",
             "write-path"
           ],
-          "version": "3.9.5"
+          "version": "3.9.6"
         }
       },
       "twilio-sms": {
@@ -1161,7 +1161,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.5"
+          "version": "3.9.6"
         }
       },
       "webhook": {
@@ -1235,7 +1235,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "3.9.5"
+          "version": "3.9.6"
         }
       }
     }
