@@ -4625,8 +4625,8 @@
       "bigquery-warehouse": {
         "name": "BigQuery Warehouse",
         "slug": "bigquery-warehouse",
-        "logo_url": "https://cdn.sanity.io/images/3ugk85nk/production/10424e311932e31c477ac2b9ef3d53cefbaad708-250x250.png",
-        "documentation_url": "https://docs.prefect.io/integrations/prefect-gcp",
+        "logo_url": "https://raw.githubusercontent.com/PrefectHQ/prefect/420d0d6a78bb6df1fc18bcf188fdad43c1d22ea9/assets/block-logos/googlecloud.png",
+        "documentation_url": "https://www.prefect.io/docs/integrations/prefect-gcp",
         "description": "A block for querying a database with BigQuery.\n\nUpon instantiating, a connection to BigQuery is established\nand maintained for the life of the object until the close method is called.\n\nIt is recommended to use this block as a context manager, which will automatically\nclose the connection and its cursors when the context is exited.\n\nIt is also recommended that this block is loaded and consumed within a single task\nor flow because if the block is passed across separate tasks and flows,\nthe state of the block's connection and cursor could be lost. This block is part of the prefect-gcp collection. Install prefect-gcp with `pip install prefect-gcp` to use this block.",
         "code_example": "```python\nfrom prefect_gcp.bigquery import BigQueryWarehouse\n\nbigquery_warehouse_block = BigQueryWarehouse.load(\"BLOCK_NAME\")\n```",
         "block_schema": {
@@ -4721,14 +4721,14 @@
             }
           },
           "capabilities": [],
-          "version": "0.6.22"
+          "version": "0.7.0"
         }
       },
       "gcp-credentials": {
         "name": "GCP Credentials",
         "slug": "gcp-credentials",
-        "logo_url": "https://cdn.sanity.io/images/3ugk85nk/production/10424e311932e31c477ac2b9ef3d53cefbaad708-250x250.png",
-        "documentation_url": "https://docs.prefect.io/integrations/prefect-gcp",
+        "logo_url": "https://raw.githubusercontent.com/PrefectHQ/prefect/420d0d6a78bb6df1fc18bcf188fdad43c1d22ea9/assets/block-logos/googlecloud.png",
+        "documentation_url": "https://www.prefect.io/docs/integrations/prefect-gcp",
         "description": "Block used to manage authentication with GCP. Google authentication is\nhandled via the `google.oauth2` module or through the CLI.\nSpecify either one of service `account_file` or `service_account_info`; if both\nare not specified, the client will try to detect the credentials following Google's\n[Application Default Credentials](https://cloud.google.com/docs/authentication/application-default-credentials).\nSee Google's [Authentication documentation](https://cloud.google.com/docs/authentication#service-accounts)\nfor details on inference and recommended authentication patterns. This block is part of the prefect-gcp collection. Install prefect-gcp with `pip install prefect-gcp` to use this block.",
         "code_example": "Load GCP credentials stored in a `GCP Credentials` Block:\n```python\nfrom prefect_gcp import GcpCredentials\ngcp_credentials_block = GcpCredentials.load(\"BLOCK_NAME\")\n```",
         "block_schema": {
@@ -4790,14 +4790,14 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.6.22"
+          "version": "0.7.0"
         }
       },
       "gcpsecret": {
         "name": "GcpSecret",
         "slug": "gcpsecret",
-        "logo_url": "https://cdn.sanity.io/images/3ugk85nk/production/10424e311932e31c477ac2b9ef3d53cefbaad708-250x250.png",
-        "documentation_url": "https://docs.prefect.io/integrations/prefect-gcp",
+        "logo_url": "https://raw.githubusercontent.com/PrefectHQ/prefect/420d0d6a78bb6df1fc18bcf188fdad43c1d22ea9/assets/block-logos/googlecloud.png",
+        "documentation_url": "https://www.prefect.io/docs/integrations/prefect-gcp",
         "description": "Manages a secret in Google Cloud Platform's Secret Manager. This block is part of the prefect-gcp collection. Install prefect-gcp with `pip install prefect-gcp` to use this block.",
         "code_example": "```python\nfrom prefect_gcp.secret_manager import GcpSecret\n\ngcpsecret_block = GcpSecret.load(\"BLOCK_NAME\")\n```",
         "block_schema": {
@@ -4899,14 +4899,14 @@
             }
           },
           "capabilities": [],
-          "version": "0.6.22"
+          "version": "0.7.0"
         }
       },
       "gcs-bucket": {
         "name": "GCS Bucket",
         "slug": "gcs-bucket",
-        "logo_url": "https://cdn.sanity.io/images/3ugk85nk/production/10424e311932e31c477ac2b9ef3d53cefbaad708-250x250.png",
-        "documentation_url": "https://docs.prefect.io/integrations/prefect-gcp",
+        "logo_url": "https://raw.githubusercontent.com/PrefectHQ/prefect/420d0d6a78bb6df1fc18bcf188fdad43c1d22ea9/assets/block-logos/googlecloud.png",
+        "documentation_url": "https://www.prefect.io/docs/integrations/prefect-gcp",
         "description": "Block used to store data using GCP Cloud Storage Buckets.\n\nNote! `GcsBucket` in `prefect-gcp` is a unique block, separate from `GCS`\nin core Prefect. `GcsBucket` does not use `gcsfs` under the hood,\ninstead using the `google-cloud-storage` package, and offers more configuration\nand functionality. This block is part of the prefect-gcp collection. Install prefect-gcp with `pip install prefect-gcp` to use this block.",
         "code_example": "Load stored GCP Cloud Storage Bucket:\n```python\nfrom prefect_gcp.cloud_storage import GcsBucket\ngcp_cloud_storage_bucket_block = GcsBucket.load(\"BLOCK_NAME\")\n```",
         "block_schema": {
@@ -5013,7 +5013,7 @@
             "read-path",
             "write-path"
           ],
-          "version": "0.6.22"
+          "version": "0.7.0"
         }
       }
     }
