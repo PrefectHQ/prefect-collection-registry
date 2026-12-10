@@ -1,0 +1,191 @@
+{
+  "prefect-kubernetes": {
+    "block_types": {
+      "kubernetes-api-key-credentials": {
+        "name": "Kubernetes API Key Credentials",
+        "slug": "kubernetes-api-key-credentials",
+        "logo_url": "https://raw.githubusercontent.com/PrefectHQ/prefect/420d0d6a78bb6df1fc18bcf188fdad43c1d22ea9/assets/block-logos/kubernetes.png",
+        "documentation_url": "https://www.prefect.io/docs/integrations/prefect-kubernetes",
+        "description": "Credentials block for authenticating with a Kubernetes cluster using an API key. This block is part of the prefect-kubernetes collection. Install prefect-kubernetes with `pip install prefect-kubernetes` to use this block.",
+        "code_example": "Load stored Kubernetes API key credentials:\n```python\nfrom prefect_kubernetes.credentials import KubernetesApiKeyCredentials\n\nkubernetes_credentials = KubernetesApiKeyCredentials.load(\"BLOCK_NAME\")\n```",
+        "block_schema": {
+          "checksum": "sha256:d177dde8cdfb70d6f277ec50faa40e515e90262c1870ea1fb2d657bedf62bc31",
+          "fields": {
+            "block_schema_references": {},
+            "block_type_slug": "kubernetes-api-key-credentials",
+            "description": "Credentials block for authenticating with a Kubernetes cluster using an API key.",
+            "properties": {
+              "host": {
+                "description": "The URL of the Kubernetes API server.",
+                "title": "Host",
+                "type": "string",
+                "position": 0
+              },
+              "api_key": {
+                "description": "The API key or bearer token for authenticating with the Kubernetes API server.",
+                "format": "password",
+                "title": "Api Key",
+                "type": "string",
+                "writeOnly": true,
+                "position": 1
+              },
+              "api_key_prefix": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": "Bearer",
+                "description": "The prefix for the API key in the Authorization header.",
+                "title": "Api Key Prefix",
+                "position": 2
+              },
+              "ssl_ca_cert": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Path to a CA certificate file used to verify the Kubernetes API server.",
+                "title": "Ssl Ca Cert",
+                "position": 3
+              },
+              "verify_ssl": {
+                "default": true,
+                "description": "Whether to verify SSL certificates when connecting to the Kubernetes API server.",
+                "title": "Verify Ssl",
+                "type": "boolean",
+                "position": 4
+              }
+            },
+            "required": [
+              "host",
+              "api_key"
+            ],
+            "secret_fields": [
+              "api_key"
+            ],
+            "title": "KubernetesApiKeyCredentials",
+            "type": "object"
+          },
+          "capabilities": [],
+          "version": "0.8.3"
+        }
+      },
+      "kubernetes-cluster-config": {
+        "name": "Kubernetes Cluster Config",
+        "slug": "kubernetes-cluster-config",
+        "logo_url": "https://raw.githubusercontent.com/PrefectHQ/prefect/420d0d6a78bb6df1fc18bcf188fdad43c1d22ea9/assets/block-logos/kubernetes.png",
+        "documentation_url": "https://www.prefect.io/docs/integrations/prefect-kubernetes",
+        "description": "Stores configuration for interaction with Kubernetes clusters.\n\nSee `from_file` for creation. This block is part of the prefect-kubernetes collection. Install prefect-kubernetes with `pip install prefect-kubernetes` to use this block.",
+        "code_example": "Load a saved Kubernetes cluster config:\n```python\nfrom prefect_kubernetes.credentials import import KubernetesClusterConfig\n\ncluster_config_block = KubernetesClusterConfig.load(\"BLOCK_NAME\")\n```",
+        "block_schema": {
+          "checksum": "sha256:1842dc8b213ef1595f75681856fae25aee4e0639a0ea867a41f90138edbd664d",
+          "fields": {
+            "block_schema_references": {},
+            "block_type_slug": "kubernetes-cluster-config",
+            "description": "Stores configuration for interaction with Kubernetes clusters.\n\nSee `from_file` for creation.",
+            "properties": {
+              "config": {
+                "description": "The entire contents of a kubectl config file.",
+                "title": "Config",
+                "type": "object",
+                "position": 0
+              },
+              "context_name": {
+                "description": "The name of the kubectl context to use.",
+                "title": "Context Name",
+                "type": "string",
+                "position": 1
+              }
+            },
+            "required": [
+              "config",
+              "context_name"
+            ],
+            "secret_fields": [],
+            "title": "KubernetesClusterConfig",
+            "type": "object"
+          },
+          "capabilities": [],
+          "version": "0.8.3"
+        }
+      },
+      "kubernetes-credentials": {
+        "name": "Kubernetes Credentials",
+        "slug": "kubernetes-credentials",
+        "logo_url": "https://raw.githubusercontent.com/PrefectHQ/prefect/420d0d6a78bb6df1fc18bcf188fdad43c1d22ea9/assets/block-logos/kubernetes.png",
+        "documentation_url": "https://www.prefect.io/docs/integrations/prefect-kubernetes",
+        "description": "Credentials block for generating configured Kubernetes API clients. This block is part of the prefect-kubernetes collection. Install prefect-kubernetes with `pip install prefect-kubernetes` to use this block.",
+        "code_example": "Load stored Kubernetes credentials:\n```python\nfrom prefect_kubernetes.credentials import KubernetesCredentials\n\nkubernetes_credentials = KubernetesCredentials.load(\"BLOCK_NAME\")\n```",
+        "block_schema": {
+          "checksum": "sha256:b1e3f10baa42ba79ca4484824207ed351d043d032b2cc234242bb7bf81b6ce56",
+          "fields": {
+            "block_schema_references": {
+              "cluster_config": {
+                "block_schema_checksum": "sha256:1842dc8b213ef1595f75681856fae25aee4e0639a0ea867a41f90138edbd664d",
+                "block_type_slug": "kubernetes-cluster-config"
+              }
+            },
+            "block_type_slug": "kubernetes-credentials",
+            "description": "Credentials block for generating configured Kubernetes API clients.",
+            "properties": {
+              "cluster_config": {
+                "anyOf": [
+                  {
+                    "$ref": "#/definitions/KubernetesClusterConfig"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "position": 0
+              }
+            },
+            "secret_fields": [],
+            "title": "KubernetesCredentials",
+            "type": "object",
+            "definitions": {
+              "KubernetesClusterConfig": {
+                "block_schema_references": {},
+                "block_type_slug": "kubernetes-cluster-config",
+                "description": "Stores configuration for interaction with Kubernetes clusters.\n\nSee `from_file` for creation.",
+                "properties": {
+                  "config": {
+                    "description": "The entire contents of a kubectl config file.",
+                    "title": "Config",
+                    "type": "object",
+                    "position": 0
+                  },
+                  "context_name": {
+                    "description": "The name of the kubectl context to use.",
+                    "title": "Context Name",
+                    "type": "string",
+                    "position": 1
+                  }
+                },
+                "required": [
+                  "config",
+                  "context_name"
+                ],
+                "secret_fields": [],
+                "title": "KubernetesClusterConfig",
+                "type": "object"
+              }
+            }
+          },
+          "capabilities": [],
+          "version": "0.8.3"
+        }
+      }
+    }
+  }
+}
