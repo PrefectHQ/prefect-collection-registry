@@ -5215,7 +5215,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.3.5"
+          "version": "0.4.0"
         }
       },
       "gitlab-repository": {
@@ -5226,7 +5226,7 @@
         "description": "Interact with files stored in GitLab repositories. This block is part of the prefect-gitlab collection. Install prefect-gitlab with `pip install prefect-gitlab` to use this block.",
         "code_example": "```python\nfrom prefect_gitlab.repositories import GitLabRepository\n\ngitlab_repository_block = GitLabRepository.load(\"BLOCK_NAME\")\n```",
         "block_schema": {
-          "checksum": "sha256:7d84a6f22312faf94ad4c429928040d0525fabf3ec975aa8740103bc5335257f",
+          "checksum": "sha256:c9e5ebfa56490d26215aefd8614f5da06871d8e8be9d4e0ff753b8a434379e5e",
           "fields": {
             "block_schema_references": {
               "credentials": {
@@ -5260,6 +5260,7 @@
               "git_depth": {
                 "anyOf": [
                   {
+                    "minimum": 1,
                     "type": "integer"
                   },
                   {
@@ -5268,7 +5269,6 @@
                 ],
                 "default": 1,
                 "description": "The number of commits that Git history is truncated to during cloning. Set to None to fetch the entire history.",
-                "gte": 1,
                 "title": "Git Depth",
                 "position": 2
               },
@@ -5342,7 +5342,7 @@
           "capabilities": [
             "get-directory"
           ],
-          "version": "0.3.5"
+          "version": "0.4.0"
         }
       }
     }
