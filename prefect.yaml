@@ -5,7 +5,7 @@ definitions:
     kubernetes_prd_internal_tools: &kubernetes_prd_internal_tools
       name: kubernetes-prd-internal-tools
       job_variables:
-        image: prefecthq/prefect:3.9.6-python3.12@sha256:816066a3b3820b208daf9709b7084b0164128b1231c0942ebd1ee5369fb05468
+        image: prefecthq/prefect:3.9.8-python3.12@sha256:9400ea765433581a85e84dae11e2e7f8272cfbcacacfe84ce3482f0f4fcc03e6
         command: uv run --with git+https://github.com/PrefectHQ/prefect-collection-registry.git@main python -m prefect.engine
 build:
 
