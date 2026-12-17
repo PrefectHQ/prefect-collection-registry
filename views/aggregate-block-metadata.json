@@ -3248,7 +3248,7 @@
             "read-path",
             "write-path"
           ],
-          "version": "0.5.0"
+          "version": "0.5.1"
         }
       },
       "azure-blob-storage-credentials": {
@@ -3348,7 +3348,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.5.0"
+          "version": "0.5.1"
         }
       },
       "azure-container-instance-credentials": {
@@ -3423,7 +3423,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.5.0"
+          "version": "0.5.1"
         }
       },
       "azure-cosmos-db-credentials": {
@@ -3459,7 +3459,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.5.0"
+          "version": "0.5.1"
         }
       },
       "azure-devops-repository": {
@@ -3573,7 +3573,7 @@
           "capabilities": [
             "get-directory"
           ],
-          "version": "0.5.0"
+          "version": "0.5.1"
         }
       },
       "azuredevops-credentials": {
@@ -3614,7 +3614,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.5.0"
+          "version": "0.5.1"
         }
       },
       "azureml-credentials": {
@@ -3685,7 +3685,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.5.0"
+          "version": "0.5.1"
         }
       }
     }
