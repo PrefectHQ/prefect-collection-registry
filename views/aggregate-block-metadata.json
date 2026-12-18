@@ -3695,7 +3695,7 @@
       "bitbucket-credentials": {
         "name": "BitBucket Credentials",
         "slug": "bitbucket-credentials",
-        "logo_url": "https://cdn.sanity.io/images/3ugk85nk/production/5d729f7355fb6828c4b605268ded9cfafab3ae4f-250x250.png",
+        "logo_url": "https://raw.githubusercontent.com/PrefectHQ/prefect/420d0d6a78bb6df1fc18bcf188fdad43c1d22ea9/assets/block-logos/bitbucket.png",
         "documentation_url": null,
         "description": "Store BitBucket credentials to interact with private BitBucket repositories. This block is part of the prefect-bitbucket collection. Install prefect-bitbucket with `pip install prefect-bitbucket` to use this block.",
         "code_example": "Load stored BitBucket credentials:\n```python\nfrom prefect_bitbucket import BitBucketCredentials\nbitbucket_credentials_block = BitBucketCredentials.load(\"BLOCK_NAME\")\n```",
@@ -3781,13 +3781,13 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.3.7"
+          "version": "0.4.0"
         }
       },
       "bitbucket-repository": {
         "name": "BitBucket Repository",
         "slug": "bitbucket-repository",
-        "logo_url": "https://cdn.sanity.io/images/3ugk85nk/production/5d729f7355fb6828c4b605268ded9cfafab3ae4f-250x250.png",
+        "logo_url": "https://raw.githubusercontent.com/PrefectHQ/prefect/420d0d6a78bb6df1fc18bcf188fdad43c1d22ea9/assets/block-logos/bitbucket.png",
         "documentation_url": null,
         "description": "Interact with files stored in BitBucket repositories. This block is part of the prefect-bitbucket collection. Install prefect-bitbucket with `pip install prefect-bitbucket` to use this block.",
         "code_example": "```python\nfrom prefect_bitbucket.repository import BitBucketRepository\n\nbitbucket_repository_block = BitBucketRepository.load(\"BLOCK_NAME\")\n```",
@@ -3931,7 +3931,7 @@
           "capabilities": [
             "get-directory"
           ],
-          "version": "0.3.7"
+          "version": "0.4.0"
         }
       }
     }
@@ -4102,7 +4102,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.8.1"
+          "version": "0.8.2"
         }
       },
       "dbt-cloud-job": {
@@ -4337,7 +4337,7 @@
             }
           },
           "capabilities": [],
-          "version": "0.8.1"
+          "version": "0.8.2"
         }
       }
     }
@@ -4422,7 +4422,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.8.0"
+          "version": "0.8.1"
         }
       },
       "docker-registry-credentials": {
@@ -4482,7 +4482,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.8.0"
+          "version": "0.8.1"
         }
       }
     }
@@ -5215,7 +5215,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.3.5"
+          "version": "0.4.0"
         }
       },
       "gitlab-repository": {
@@ -5226,7 +5226,7 @@
         "description": "Interact with files stored in GitLab repositories. This block is part of the prefect-gitlab collection. Install prefect-gitlab with `pip install prefect-gitlab` to use this block.",
         "code_example": "```python\nfrom prefect_gitlab.repositories import GitLabRepository\n\ngitlab_repository_block = GitLabRepository.load(\"BLOCK_NAME\")\n```",
         "block_schema": {
-          "checksum": "sha256:7d84a6f22312faf94ad4c429928040d0525fabf3ec975aa8740103bc5335257f",
+          "checksum": "sha256:c9e5ebfa56490d26215aefd8614f5da06871d8e8be9d4e0ff753b8a434379e5e",
           "fields": {
             "block_schema_references": {
               "credentials": {
@@ -5260,6 +5260,7 @@
               "git_depth": {
                 "anyOf": [
                   {
+                    "minimum": 1,
                     "type": "integer"
                   },
                   {
@@ -5268,7 +5269,6 @@
                 ],
                 "default": 1,
                 "description": "The number of commits that Git history is truncated to during cloning. Set to None to fetch the entire history.",
-                "gte": 1,
                 "title": "Git Depth",
                 "position": 2
               },
@@ -5342,7 +5342,7 @@
           "capabilities": [
             "get-directory"
           ],
-          "version": "0.3.5"
+          "version": "0.4.0"
         }
       }
     }
@@ -5424,7 +5424,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.8.3"
+          "version": "0.8.4"
         }
       },
       "kubernetes-cluster-config": {
@@ -5463,7 +5463,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.8.3"
+          "version": "0.8.4"
         }
       },
       "kubernetes-credentials": {
@@ -5531,7 +5531,7 @@
             }
           },
           "capabilities": [],
-          "version": "0.8.3"
+          "version": "0.8.4"
         }
       }
     }
@@ -5670,7 +5670,7 @@
         "name": "Shell Operation",
         "slug": "shell-operation",
         "logo_url": "https://raw.githubusercontent.com/PrefectHQ/prefect/420d0d6a78bb6df1fc18bcf188fdad43c1d22ea9/assets/block-logos/terminal.png",
-        "documentation_url": "https://docs.prefect.io/integrations/prefect-shell",
+        "documentation_url": "https://www.prefect.io/docs/integrations/prefect-shell",
         "description": "A block representing a shell operation, containing multiple commands.\n\nFor long-lasting operations, use the trigger method and utilize the block as a\ncontext manager for automatic closure of processes when context is exited.\nIf not, manually call the close method to close processes.\n\nFor short-lasting operations, use the run method. Context is automatically managed\nwith this method. This block is part of the prefect-shell collection. Install prefect-shell with `pip install prefect-shell` to use this block.",
         "code_example": "Load a configured block:\n```python\nfrom prefect_shell import ShellOperation\n\nshell_operation = ShellOperation.load(\"BLOCK_NAME\")\n```",
         "block_schema": {
@@ -5768,7 +5768,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.3.7"
+          "version": "0.4.0"
         }
       }
     }
