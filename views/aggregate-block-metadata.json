@@ -108,7 +108,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "local-file-system": {
@@ -116,14 +116,14 @@
         "slug": "local-file-system",
         "logo_url": "https://raw.githubusercontent.com/PrefectHQ/prefect/420d0d6a78bb6df1fc18bcf188fdad43c1d22ea9/assets/block-logos/filesystem.png",
         "documentation_url": "https://www.prefect.io/docs/latest/develop/results#specifying-a-default-filesystem",
-        "description": "Store data as a file on a local file system.",
+        "description": "Store data as a file on a local file system.\n\nDirectory copies check that existing destination links resolve within the\nselected destination. An automatic `.prefectignore` must resolve within\nthe block's base path. An explicit `ignore_file` can be elsewhere.",
         "code_example": "Load stored local file system config:\n```python\nfrom prefect.filesystems import LocalFileSystem\n\nlocal_file_system_block = LocalFileSystem.load(\"BLOCK_NAME\")\n```",
         "block_schema": {
-          "checksum": "sha256:0fc8b7f936f38f465715ef2df4a817ac9fe38b80bb01d5c6c9649a6da6ae6971",
+          "checksum": "sha256:d663ef1bc08139d0d56cd2be2423c4f2711c23d146f89e96d2b2bb979784f85a",
           "fields": {
             "block_schema_references": {},
             "block_type_slug": "local-file-system",
-            "description": "Store data as a file on a local file system.",
+            "description": "Store data as a file on a local file system.\n\nDirectory copies check that existing destination links resolve within the\nselected destination. An automatic `.prefectignore` must resolve within\nthe block's base path. An explicit `ignore_file` can be elsewhere.",
             "properties": {
               "basepath": {
                 "anyOf": [
@@ -150,7 +150,7 @@
             "read-path",
             "write-path"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "mattermost-webhook": {
@@ -277,7 +277,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "ms-teams-webhook": {
@@ -352,7 +352,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "opsgenie-webhook": {
@@ -571,7 +571,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "pager-duty-webhook": {
@@ -735,7 +735,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "remote-file-system": {
@@ -788,7 +788,7 @@
             "read-path",
             "write-path"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "secret": {
@@ -849,7 +849,7 @@
             }
           },
           "capabilities": [],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "sendgrid-email": {
@@ -923,7 +923,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "slack-webhook": {
@@ -984,7 +984,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "smb": {
@@ -1080,7 +1080,7 @@
             "read-path",
             "write-path"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "twilio-sms": {
@@ -1161,7 +1161,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "webhook": {
@@ -1235,7 +1235,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       }
     }
