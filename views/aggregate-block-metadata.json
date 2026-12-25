@@ -108,7 +108,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "local-file-system": {
@@ -116,14 +116,14 @@
         "slug": "local-file-system",
         "logo_url": "https://raw.githubusercontent.com/PrefectHQ/prefect/420d0d6a78bb6df1fc18bcf188fdad43c1d22ea9/assets/block-logos/filesystem.png",
         "documentation_url": "https://www.prefect.io/docs/latest/develop/results#specifying-a-default-filesystem",
-        "description": "Store data as a file on a local file system.",
+        "description": "Store data as a file on a local file system.\n\nDirectory copies check that existing destination links resolve within the\nselected destination. An automatic `.prefectignore` must resolve within\nthe block's base path. An explicit `ignore_file` can be elsewhere.",
         "code_example": "Load stored local file system config:\n```python\nfrom prefect.filesystems import LocalFileSystem\n\nlocal_file_system_block = LocalFileSystem.load(\"BLOCK_NAME\")\n```",
         "block_schema": {
-          "checksum": "sha256:0fc8b7f936f38f465715ef2df4a817ac9fe38b80bb01d5c6c9649a6da6ae6971",
+          "checksum": "sha256:d663ef1bc08139d0d56cd2be2423c4f2711c23d146f89e96d2b2bb979784f85a",
           "fields": {
             "block_schema_references": {},
             "block_type_slug": "local-file-system",
-            "description": "Store data as a file on a local file system.",
+            "description": "Store data as a file on a local file system.\n\nDirectory copies check that existing destination links resolve within the\nselected destination. An automatic `.prefectignore` must resolve within\nthe block's base path. An explicit `ignore_file` can be elsewhere.",
             "properties": {
               "basepath": {
                 "anyOf": [
@@ -150,7 +150,7 @@
             "read-path",
             "write-path"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "mattermost-webhook": {
@@ -277,7 +277,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "ms-teams-webhook": {
@@ -352,7 +352,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "opsgenie-webhook": {
@@ -571,7 +571,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "pager-duty-webhook": {
@@ -735,7 +735,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "remote-file-system": {
@@ -788,7 +788,7 @@
             "read-path",
             "write-path"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "secret": {
@@ -849,7 +849,7 @@
             }
           },
           "capabilities": [],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "sendgrid-email": {
@@ -923,7 +923,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "slack-webhook": {
@@ -984,7 +984,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "smb": {
@@ -1080,7 +1080,7 @@
             "read-path",
             "write-path"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "twilio-sms": {
@@ -1161,7 +1161,7 @@
           "capabilities": [
             "notify"
           ],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       },
       "webhook": {
@@ -1235,7 +1235,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "3.9.8"
+          "version": "3.9.9"
         }
       }
     }
@@ -1619,7 +1619,7 @@
             }
           },
           "capabilities": [],
-          "version": "0.8.2"
+          "version": "0.8.4"
         }
       },
       "aws-secret": {
@@ -2030,7 +2030,7 @@
             }
           },
           "capabilities": [],
-          "version": "0.8.2"
+          "version": "0.8.4"
         }
       },
       "lambda-function": {
@@ -2456,7 +2456,7 @@
             }
           },
           "capabilities": [],
-          "version": "0.8.2"
+          "version": "0.8.4"
         }
       },
       "minio-credentials": {
@@ -2604,7 +2604,7 @@
             }
           },
           "capabilities": [],
-          "version": "0.8.2"
+          "version": "0.8.4"
         }
       },
       "s3-bucket": {
@@ -3091,7 +3091,7 @@
             "read-path",
             "write-path"
           ],
-          "version": "0.8.2"
+          "version": "0.8.4"
         }
       }
     }
@@ -3248,7 +3248,7 @@
             "read-path",
             "write-path"
           ],
-          "version": "0.5.0"
+          "version": "0.5.2"
         }
       },
       "azure-blob-storage-credentials": {
@@ -3348,7 +3348,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.5.0"
+          "version": "0.5.2"
         }
       },
       "azure-container-instance-credentials": {
@@ -3423,7 +3423,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.5.0"
+          "version": "0.5.2"
         }
       },
       "azure-cosmos-db-credentials": {
@@ -3459,7 +3459,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.5.0"
+          "version": "0.5.2"
         }
       },
       "azure-devops-repository": {
@@ -3573,7 +3573,7 @@
           "capabilities": [
             "get-directory"
           ],
-          "version": "0.5.0"
+          "version": "0.5.2"
         }
       },
       "azuredevops-credentials": {
@@ -3614,7 +3614,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.5.0"
+          "version": "0.5.2"
         }
       },
       "azureml-credentials": {
@@ -3685,7 +3685,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.5.0"
+          "version": "0.5.2"
         }
       }
     }
@@ -3695,7 +3695,7 @@
       "bitbucket-credentials": {
         "name": "BitBucket Credentials",
         "slug": "bitbucket-credentials",
-        "logo_url": "https://cdn.sanity.io/images/3ugk85nk/production/5d729f7355fb6828c4b605268ded9cfafab3ae4f-250x250.png",
+        "logo_url": "https://raw.githubusercontent.com/PrefectHQ/prefect/420d0d6a78bb6df1fc18bcf188fdad43c1d22ea9/assets/block-logos/bitbucket.png",
         "documentation_url": null,
         "description": "Store BitBucket credentials to interact with private BitBucket repositories. This block is part of the prefect-bitbucket collection. Install prefect-bitbucket with `pip install prefect-bitbucket` to use this block.",
         "code_example": "Load stored BitBucket credentials:\n```python\nfrom prefect_bitbucket import BitBucketCredentials\nbitbucket_credentials_block = BitBucketCredentials.load(\"BLOCK_NAME\")\n```",
@@ -3781,13 +3781,13 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.3.7"
+          "version": "0.4.0"
         }
       },
       "bitbucket-repository": {
         "name": "BitBucket Repository",
         "slug": "bitbucket-repository",
-        "logo_url": "https://cdn.sanity.io/images/3ugk85nk/production/5d729f7355fb6828c4b605268ded9cfafab3ae4f-250x250.png",
+        "logo_url": "https://raw.githubusercontent.com/PrefectHQ/prefect/420d0d6a78bb6df1fc18bcf188fdad43c1d22ea9/assets/block-logos/bitbucket.png",
         "documentation_url": null,
         "description": "Interact with files stored in BitBucket repositories. This block is part of the prefect-bitbucket collection. Install prefect-bitbucket with `pip install prefect-bitbucket` to use this block.",
         "code_example": "```python\nfrom prefect_bitbucket.repository import BitBucketRepository\n\nbitbucket_repository_block = BitBucketRepository.load(\"BLOCK_NAME\")\n```",
@@ -3931,7 +3931,7 @@
           "capabilities": [
             "get-directory"
           ],
-          "version": "0.3.7"
+          "version": "0.4.0"
         }
       }
     }
@@ -4102,7 +4102,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.8.1"
+          "version": "0.8.3"
         }
       },
       "dbt-cloud-job": {
@@ -4337,7 +4337,7 @@
             }
           },
           "capabilities": [],
-          "version": "0.8.1"
+          "version": "0.8.3"
         }
       }
     }
@@ -4615,7 +4615,7 @@
             }
           },
           "capabilities": [],
-          "version": "0.5.1"
+          "version": "0.5.2"
         }
       }
     }
@@ -5215,7 +5215,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.3.5"
+          "version": "0.4.0"
         }
       },
       "gitlab-repository": {
@@ -5226,7 +5226,7 @@
         "description": "Interact with files stored in GitLab repositories. This block is part of the prefect-gitlab collection. Install prefect-gitlab with `pip install prefect-gitlab` to use this block.",
         "code_example": "```python\nfrom prefect_gitlab.repositories import GitLabRepository\n\ngitlab_repository_block = GitLabRepository.load(\"BLOCK_NAME\")\n```",
         "block_schema": {
-          "checksum": "sha256:7d84a6f22312faf94ad4c429928040d0525fabf3ec975aa8740103bc5335257f",
+          "checksum": "sha256:c9e5ebfa56490d26215aefd8614f5da06871d8e8be9d4e0ff753b8a434379e5e",
           "fields": {
             "block_schema_references": {
               "credentials": {
@@ -5260,6 +5260,7 @@
               "git_depth": {
                 "anyOf": [
                   {
+                    "minimum": 1,
                     "type": "integer"
                   },
                   {
@@ -5268,7 +5269,6 @@
                 ],
                 "default": 1,
                 "description": "The number of commits that Git history is truncated to during cloning. Set to None to fetch the entire history.",
-                "gte": 1,
                 "title": "Git Depth",
                 "position": 2
               },
@@ -5342,7 +5342,7 @@
           "capabilities": [
             "get-directory"
           ],
-          "version": "0.3.5"
+          "version": "0.4.0"
         }
       }
     }
@@ -5424,7 +5424,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.8.3"
+          "version": "0.8.4"
         }
       },
       "kubernetes-cluster-config": {
@@ -5463,7 +5463,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.8.3"
+          "version": "0.8.4"
         }
       },
       "kubernetes-credentials": {
@@ -5531,7 +5531,7 @@
             }
           },
           "capabilities": [],
-          "version": "0.8.3"
+          "version": "0.8.4"
         }
       }
     }
@@ -5659,7 +5659,7 @@
             "read-path",
             "write-path"
           ],
-          "version": "0.3.2"
+          "version": "0.5.0"
         }
       }
     }
