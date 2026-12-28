@@ -5424,7 +5424,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.8.3"
+          "version": "0.8.4"
         }
       },
       "kubernetes-cluster-config": {
@@ -5463,7 +5463,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.8.3"
+          "version": "0.8.4"
         }
       },
       "kubernetes-credentials": {
@@ -5531,7 +5531,7 @@
             }
           },
           "capabilities": [],
-          "version": "0.8.3"
+          "version": "0.8.4"
         }
       }
     }
