@@ -4422,7 +4422,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.8.0"
+          "version": "0.8.1"
         }
       },
       "docker-registry-credentials": {
@@ -4482,7 +4482,7 @@
             "type": "object"
           },
           "capabilities": [],
-          "version": "0.8.0"
+          "version": "0.8.1"
         }
       }
     }
